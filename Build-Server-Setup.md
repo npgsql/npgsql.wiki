@@ -1,5 +1,11 @@
 This page describes the steps used to set up the Npgsql build server.
 
+## Install all supported versions of the Postgresql backend
+
+At the time of writing, this means 8.4, 9.0, 9.1, 9.2, 9.3. They are configured on ports 5484, 5490, 5491, 5492, 5493.
+
+The parameterized unit tests look at the environment variables NPGSQL_TEST_DB_8.4, NPGSQL_TEST_DB_9.0 and so on for the connection strings to the above, so set them up in TeamCity.
+
 ## Give agent service start/stop permissions
 
 When upgrading TeamCity, the agent needs to be able to stop and start the Windows service. This is how you can grant a normal user specific permissions on specific services:
