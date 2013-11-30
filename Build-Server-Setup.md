@@ -12,6 +12,8 @@ The parameterized unit tests look at the environment variables NPGSQL_TEST_DB_8.
 * .NET 4.5 (Windows 8 SDK): http://msdn.microsoft.com/en-us/windows/hardware/hh852363.aspx
 * .NET 4.5.1 (Windows 8.1 SDK): http://msdn.microsoft.com/en-us/windows/hardware/bg162891.aspx
 
+While installing the SDK for .NET 4.0, I had this problem: http://support.microsoft.com/kb/2717426
+
 ## Give agent service start/stop permissions
 
 When upgrading TeamCity, the agent needs to be able to stop and start the Windows service. This is how you can grant a normal user specific permissions on specific services:
