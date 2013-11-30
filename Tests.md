@@ -11,10 +11,13 @@ There is also a growing suite of speed tests to be able to measure performance. 
 The Npgsql test suite requires a Postgresql backend to test against. Simply the latest version of Postgresql on your dev machine on the default port (5432). All tests will be run on database *npgsql_tests*, using user *npgsql_tests*, and password *npgsql_tests*.
 
 To set this up, connect to Postgresql as the admin user as follows:
-> psql -h localhost -U postgresql
-> <enter the admin password>
-> create user npgsql_tests password 'npgsql_tests';
-> create database npgsql_tests owner npgsql_tests;
+
+````
+psql -h localhost -U postgresql
+<enter the admin password>
+create user npgsql_tests password 'npgsql_tests';
+create database npgsql_tests owner npgsql_tests;
+````
 
 And you're done.
 
