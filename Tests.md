@@ -12,12 +12,12 @@ The Npgsql test suite requires a Postgresql backend to test against. Simply the 
 
 To set this up, connect to Postgresql as the admin user as follows:
 
-````
+```
 psql -h localhost -U postgresql
 <enter the admin password>
 create user npgsql_tests password 'npgsql_tests';
 create database npgsql_tests owner npgsql_tests;
-````
+```
 
 And you're done.
 
