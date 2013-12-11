@@ -1,6 +1,5 @@
 
-
-# Samples #
+## Samples ##
 
 ## ef_db_first_sample instruction
 
