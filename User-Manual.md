@@ -1,11 +1,15 @@
 
 
-
 # Samples #
+
+## ef_db_first_sample instruction
+
+This sample shows how to use Npgsql with Entity Framework Database First development. ( Npgsql still doesn't have Visual Studio design time support for working with Entity Framework, but this is being worked on this pull request: https://github.com/npgsql/Npgsql/pull/67 )
 
 This sample was contributed by Kenji Uno: https://github.com/npgsql/Npgsql/pull/100#issuecomment-30314547
 
-## ef_db_first_sample instruction
+This sample uses Kenji's tool called EdmGen06. It is similar to MS.net edmgen with some improvements. 
+
 
 Tested on:
 - Windows 8.1 Pro with Media Center x64
