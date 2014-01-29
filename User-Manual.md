@@ -51,4 +51,54 @@ public class NpgsqlUserManual
 }
 ```
 
+### Connection String parameters
 
+### Using NpgsqlCommand to add a row in a table
+
+### Getting a single result value using the NpgsqlCommand.ExecuteScalar() method
+
+### Getting a full result set with NpgsqlCommand.ExecuteReader() method and NpgsqlDataReader
+
+### Using parameters in a query
+
+### Using prepared statements
+
+### Function calling
+
+### Getting full results in a DataSet object: Using refcursors
+
+### Using output parameters in a query
+
+### Working with .NET Datasets
+
+### Working with strongly typed datasets
+
+### Working with binary data and bytea datatype
+
+### Working with large object support
+
+### Retrieving last inserted id on a table with serial values
+
+### Cancelling a command in progress
+
+### Working with Notifications
+
+### Fast bulk data copy into a table
+
+### Fast bulk data copy from a table or select
+
+### System.Transactions Support
+
+### Working with search paths
+
+### Working with Arrays
+
+### Using Npgsql Logging support
+
+### Npgsql design time support - VS.Net support
+
+### ConnectionPool considerations
+
+### Using Npgsql with ProviderFactory
+
+### Supported data types
