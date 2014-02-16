@@ -20,7 +20,7 @@ When upgrading TeamCity, the agent needs to be able to stop and start the Window
 
  * Download and install subinacl from http://www.microsoft.com/en-us/download/details.aspx?id=23510
  * cd C:\Program Files (x86)\Windows Resource Kits\Tools\
- * subinacl /service \\nausicaa\TCBuildAgent /grant=teamcity_agent=TO
+ * subinacl /service TCBuildAgent /grant=teamcity_agent=TO
 
 ## Update build status back in github
 
