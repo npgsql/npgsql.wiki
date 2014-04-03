@@ -7,3 +7,4 @@ Here are some resources:
 * If you want to contribute to Npgsql, please [[read this|Tests]] to understand the test suite. 
 * [[Some notes|Build-Server-Setup]] on the build server setup.
 * [[Entity Framework|Entity-Framework]]
+* [[How to setup and run Npgsql tests|Tests]]
