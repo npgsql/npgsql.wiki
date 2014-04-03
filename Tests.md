@@ -31,3 +31,6 @@ The test suite uses NUnit parameterized test fixtures to allow for testing again
 Setting this up is easy. The test suite checks for the existence of environment variables, which contain the connection string for each backend version. If an environment variable for a given Postgresql major version is missing, testing against that version is skipped.
 
 For example, to test against Postgresql versions 9.3 and 9.1, define NPGSQL_TEST_DB_9.3 and NPGSQL_TEST_DB_9.1, each containing a valid Postgresql connection string.
+
+After that, you have to configure each backend to listen to different tcp ports. Remember to add the port parameter to the connection string you specified above!
+
