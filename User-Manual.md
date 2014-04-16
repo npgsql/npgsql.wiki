@@ -70,6 +70,8 @@ When establishing a connection, NpgsqlConnection accepts many parameters which m
   * Password for clear text authentication
 - SSL
   * True or False. Controls whether to attempt a secure connection. Default = False
+- ApplicationName
+  * The Application Name that will show against this connection in pg_stat_activity
 - Pooling
   * True or False. Controls whether connection pooling is used. Default = True
 - MinPoolSize
