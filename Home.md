@@ -8,3 +8,4 @@ Here are some resources:
 * [[Some notes|Build-Server-Setup]] on the build server setup.
 * [[Entity Framework|Entity-Framework]]
 * [[How to setup and run Npgsql tests|Tests]]
+* [[Visual Studio Design Time Support - DDEX Provider|Visual-Studio-Design-Time-Support---DDEX-Provider]]
