@@ -88,3 +88,22 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config
     </DbProviderFactories>
   </system.data>
 ```
+
+Note that the `Version` attribute above should match the version of the Npgsql Assembly you are using.
+
+
+## How to debug Npgsql DDEX extension
+
+In order to debug it, you will need to use the Experimental Instance of Visual Studio.
+
+* In the NpgsqlDdex project, right click and select properties.
+* Go to Debug tab
+* Click on the radio button for Start External Program. Point it to the devenv.exe binary. On my machine it's located at
+
+`C:\Program Files (x86)\Microsoft Visual Studio 10.0\Common7\IDE\devenv.exe`
+
+Then set the command line arguments to `/rootsuffix Exp`
+
+Save everything and now, just right click the NpgsqlDdex project -> Debug -> Run in a new instance. A new Visual Studio instance should be run where the extension will be made available and you can debug it in the first visual studio instance.
+
+Reference: http://stackoverflow.com/questions/9281662/how-to-debug-visual-studio-extensions
