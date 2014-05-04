@@ -1,4 +1,3 @@
-
 (by @kenjiuno)
 Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-42109168
 
@@ -62,3 +61,30 @@ You'll need VS2013 Professional or greater.
    http://www.microsoft.com/en-us/download/details.aspx?id=40758
 - Install: **Visual Studio 2013 Update 2 RC** or later
    http://www.microsoft.com/en-us/download/details.aspx?id=42307
+
+
+
+## How to check if Npgsql DDEX was correctly loaded.
+(by @kenjiuno)
+Reference: https://github.com/npgsql/Npgsql/pull/67#issuecomment-40281835
+
+Here are tips to check.
+
+- Check your connection dialog:
+![addconn](https://cloud.githubusercontent.com/assets/5955540/2687365/0129b2fe-c24f-11e3-8d9e-6e193ca77d92.png)
+
+- Make sure to edit both x86 and x64's machine.config.
+VS2013 runs 64bit mode on x64 machine.
+C:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config
+```xml
+  <system.data>
+    <DbProviderFactories>
+      <add name="Npgsql Data Provider" 
+           invariant="Npgsql" 
+           description=".Net Data Provider for PostgreSQL" 
+           type="Npgsql.NpgsqlFactory, Npgsql, Version=2.0.12.91, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7" 
+           support="FF" />
+    </DbProviderFactories>
+  </system.data>
+```
