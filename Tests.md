@@ -15,14 +15,14 @@ To set this up, connect to Postgresql as the admin user as follows:
 ```
 psql -h localhost -U postgresql
 <enter the admin password>
-create user npgsql_tests password 'npgsql_tests' createdb;
+create user npgsql_tests password 'npgsql_tests' superuser;
 create database npgsql_tests owner npgsql_tests;
 
 ```
 
 And you're done.
 
-The createdb permission is needed in order to run Entity Framework tests which drop and create test databases.
+Superuser access is needed for some tests, e.g. loading the hstore extension, creatig and dropping test databases in the Entity Framework tests...
 
 ### Testing against multiple backends
 
