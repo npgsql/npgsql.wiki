@@ -1,4 +1,211 @@
 (by @kenjiuno)
+Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-46892619
+
+## VS2013Pro+NpgsqlDdexProvider+EF6 how to
+
+Prerequisites:
+- *Visual Studio 2013 Professional* or greater edition
+- *Microsoft Visual Studio 2013 Update 2* installed. http://www.microsoft.com/en-us/download/details.aspx?id=42666
+- *PostgreSQL server*. Tested on *PostgreSQL 9.3.4 (win-x64)*
+
+### Build your Npgsql
+1. Get Npgsql source code. Use git or https://github.com/npgsql/Npgsql/archive/master.zip (Tested with https://github.com/npgsql/Npgsql/archive/841f8b6f157f3209ce8aeb565c75d01de08cb30c.zip).
+2. Open [Npgsql2013.sln].
+3. Select [Release-net45] at [BUILD]→[Configuration Manager...]
+4. Build Solution.
+
+You will obtain 3 important files:
+- Npgsql\bin\Release-net45\Npgsql.dll
+- Npgsql.EntityFramework\bin\Release-net45\EntityFramework.dll
+- NpgsqlDdexProvider\bin\Release-net45\NpgsqlDdexProvider.vsix
+
+### Install assemblies into GAC
+1. Open [Developer Command Prompt for VS2013] from start menu, [Visual Studio 2013]→[Visual Studio Tools]. Use **Run as Administrator**!
+2. Use gacutil to register [Npgsql.dll] from [Npgsql\bin\Release-net45] folder.
+3. Use gacutil to register [Mono.Security.dll] from [lib\Mono.Security\4.0] folder.
+
+How to check installed assembly: gacutil /l Npgsql
+```
+C:\Windows\system32>gacutil /l Npgsql
+Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.33440
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+The Global Assembly Cache contains the following assemblies:
+  Npgsql, Version=2.2.0.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL
+
+Number of items = 1
+```
+
+Also: gacutil /l Mono.Security
+```
+C:\Windows\system32>gacutil /l Mono.Security
+Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.33440
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+The Global Assembly Cache contains the following assemblies:
+  Mono.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
+
+Number of items = 1
+```
+
+### Install NpgsqlDdexProvider.vsix
+1. Run [NpgsqlDdexProvider.vsix] from [NpgsqlDdexProvider\bin\Release-net45] folder.
+
+### Edit machine.config files
+1. Add the add-element into DbProviderFactories-element.
+
+```
+<system.data>
+  <DbProviderFactories>
+    ...
+    <add name="Npgsql Data Provider" 
+         invariant="Npgsql" 
+         description=".Net Data Provider for PostgreSQL" 
+         type="Npgsql.NpgsqlFactory, Npgsql, Version=2.2.0.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7" 
+         support="FF" />
+  </DbProviderFactories>
+</system.data>
+```
+
+machine.config will be found in following places:
+- C:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config
+- C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config
+
+Note: Don't forget to launch text editor with **Run as Administrator**.
+Note: Framework64 will be found only for 64-bit Windows.
+
+### Prepare new project for testing
+1. Launch Visual Studio 2013.
+2. [FILE]→[New]→[Project...]
+3. [Console Application]
+4. Name is [testef] for example.
+
+### Install EntityFramework 6
+1. Right click project [testef]
+2. [Managet NuGet Packages...]
+3. Type "EntityFramework" at [Search Online (Ctrl+E)]
+4. Install "EntityFramework". Version is 6.1.1 for now.
+
+### Add Npgsql.dll and Npgsql.EntityFramework.dll manually
+1. Right click project [testef]
+2. [Add]→[Existing Item...]
+3. Add 2 files you have built:
+
+- Npgsql\bin\Release-net45\Npgsql.dll
+- Npgsql.EntityFramework\bin\Release-net45\EntityFramework.dll
+
+Note: Select [All Files (*.*)] to show your DLL files.
+
+### Add references to Npgsql and Npgsql.EntityFramework
+1. Right click [References]
+2. [Add Reference...]
+3. Click [Browse...]
+4. Select 2 DLL in your project folder to add them:
+
+Npgsql.dll
+Npgsql.EntityFramework.dll
+
+### Add EF6 provider into App.config
+1. Open [App.config]
+2. Add provider-element into providers-element.
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  ...
+  <entityFramework>
+    ...
+    <providers>
+      <provider invariantName="Npgsql" type="Npgsql.NpgsqlServices, Npgsql.EntityFramework" />
+	  ...
+    </providers>
+  </entityFramework>
+  ...
+</configuration>
+```
+
+### Build once
+1. Build your project.
+
+### New ADO.NET Entity Data Model
+1. Right click project [testef]
+2. [Add]→[New Item...]
+3. [ADO.NET Entity Data Model]
+4. Name is [Model1] for example.
+5. Click [Add]
+6. [EF Designer from database] at Choose Model Contents.
+![ef1](https://cloud.githubusercontent.com/assets/5955540/3362619/bc30d222-fb0b-11e3-91d9-feddd811a164.png)
+7. [New Connection] at Choose Your Data Connection.
+![ef2](https://cloud.githubusercontent.com/assets/5955540/3362638/dcba3574-fb0b-11e3-855d-a946a5bd48b1.png)
+8. [PostgreSQL Database] at Change Data Source.
+![ef3](https://cloud.githubusercontent.com/assets/5955540/3362786/74ff7b5e-fb0d-11e3-87cb-462a5f28d0e7.png)
+9. Fill properties in Connection Properties. It is easy to fill everything by setting [ConnectionString].
+![ef4](https://cloud.githubusercontent.com/assets/5955540/3362805/b00f5cc8-fb0d-11e3-98d7-afd1f6ec11e0.png)
+
+My sample ConnectionString:
+```
+PORT=5432;TIMEOUT=15;POOLING=True;MINPOOLSIZE=1;MAXPOOLSIZE=20;COMMANDTIMEOUT=20;COMPATIBLE=2.1.3.0;HOST=g45;DATABASE=npgsql_tests_ef;PASSWORD=npgsql_tests;USER ID=npgsql_tests;PRELOADREADER=True
+```
+
+Note: Don't forget to set **PreloadReader** to **true**.
+
+10. Select [Yes, include the sensitive data in the connection string.] in this case for easy setup.
+![ef5](https://cloud.githubusercontent.com/assets/5955540/3362833/f8a3514c-fb0d-11e3-8675-8147125ad10b.png)
+
+11. Select tables which you want, at Choose Your Database Objects and Settings.
+![ef6](https://cloud.githubusercontent.com/assets/5955540/3362842/07a02e2c-fb0e-11e3-9f91-a3a84377018d.png)
+
+Note: remember the text **npgsql_tests_efModel** at [Model Namespace].
+
+12. Click OK for Security Warning. T4 Templates generator warns you as it contains just runnable C# code.
+![ef7](https://cloud.githubusercontent.com/assets/5955540/3362849/28e8805c-fb0e-11e3-9015-e36514e5ccc8.png)
+
+13. You will get a generated model.
+![ef8](https://cloud.githubusercontent.com/assets/5955540/3362912/c2c4b1be-fb0e-11e3-911f-e7f12c39b162.png)
+
+### Edit your program.cs
+
+Just my sample code for npgsql_tests_ef database.
+
+About the name of "npgsql_tests_efEntities" class, check your [Model Namespace] entered above. Replace "Model" with "Entities", like it is "npgsql_tests_efModel".
+
+```
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace testef
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            using (npgsql_tests_efEntities Context = new npgsql_tests_efEntities())
+            {
+                foreach (Blogs blog in Context.Blogs)
+                {
+                    Console.WriteLine(blog.BlogId + " " + blog.Name);
+                }
+            }
+        }
+    }
+}
+```
+
+Sample output:
+![ef10](https://cloud.githubusercontent.com/assets/5955540/3362980/57d6c77e-fb0f-11e3-9136-481d547f40d6.png)
+
+
+
+
+
+
+
+
+
+(by @kenjiuno)
 Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-42109168
 
 # NpgsqlDdexProvider build tips
