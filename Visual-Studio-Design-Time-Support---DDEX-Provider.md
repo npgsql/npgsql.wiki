@@ -1,7 +1,7 @@
-(by @kenjiuno)
-Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-46892619
 
 ## VS2013Pro+NpgsqlDdexProvider+EF6 how to
+(by @kenjiuno)
+Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-46892619
 
 Prerequisites:
 - *Visual Studio 2013 Professional* or greater edition
@@ -205,10 +205,11 @@ Sample output:
 
 
 
-(by @kenjiuno)
-Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-42109168
 
 # NpgsqlDdexProvider build tips
+
+(by @kenjiuno)
+Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-42109168
 
 ## VS2010 users
 
