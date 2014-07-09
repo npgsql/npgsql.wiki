@@ -9,3 +9,7 @@ Here are some resources:
 * [[Entity Framework|Entity-Framework]]
 * [[How to setup and run Npgsql tests|Tests]]
 * [[Visual Studio Design Time Support - DDEX Provider|Visual-Studio-Design-Time-Support---DDEX-Provider]]
+
+Temporary/uninteresting:
+
+* [[Notes on ongoing async implementation|async-notes]]
