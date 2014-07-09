@@ -4,3 +4,5 @@
 * Timeout
 * What should I do with the auto-dereference that happens with a single result stored procedure reference?
 * Provide tasks in NET 4.0 with Bcl.Async?
+
+ExecuteReader closes the connection if requested, event on errors. Is this correct behavior?
