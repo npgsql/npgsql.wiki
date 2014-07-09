@@ -2,5 +2,5 @@
 * NotificationThread enable/disable?
 * Cancellation (with token)
 * Timeout
-
-* Provide tasks with .NET 4.0 with Bcl.Async
+* What should I do with the auto-dereference that happens with a single result stored procedure reference?
+* Provide tasks in NET 4.0 with Bcl.Async?
