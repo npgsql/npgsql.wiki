@@ -11,3 +11,5 @@ Other:
 * Provide tasks in NET 4.0 with Bcl.Async?
 
 ExecuteReader closes the connection if requested, event on errors. Is this correct behavior?
+
+Optimization to ExecuteNonQuery: don't build a reader (mentioned here: http://msdn.microsoft.com/en-us/library/ms971481.aspx)
