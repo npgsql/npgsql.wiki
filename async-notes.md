@@ -7,8 +7,11 @@ To implement:
 
 Other:
 * The CommandBehavior param needs to be stored in the state object
+* Optimize AsyncResult (not virtual extension points, #if DEBUG on checks?)
 * What should I do with the auto-dereference that happens with a single result stored procedure reference?
 * Provide tasks in NET 4.0 with Bcl.Async?
+
+Done:
 
 Pretty much unrelated:
 * PGUtil.ReadInt32 (and friends?) allocate a buffer for *every* read, this causes lots of garbage collection etc. Have a buffer on the connector.
