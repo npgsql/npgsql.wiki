@@ -6,6 +6,14 @@ At the time of writing, this means 8.4, 9.0, 9.1, 9.2, 9.3. They are configured 
 
 The parameterized unit tests look at the environment variables NPGSQL_TEST_DB_8.4, NPGSQL_TEST_DB_9.0 and so on for the connection strings to the above. Set them up in TeamCity on the Npgsql project level, in the parameters tab.
 
+## Install a TeamCity-dedicated Postgresql cluster
+
+TeamCity itself requires an SQL database, but we don't want it to run in the same environment as that used for the unit tests. So choosing the latest stable Postgresql version (9.3 at time of writing), we create a new Postgresql cluster: initdb -U postgres -W c:\dev\TeamcityPostgresData
+
+Next we set up a Windows service that starts up the new cluster: pg_ctl register -N postgresql-9.3-teamcity -U teamcity -P <password> -D c:\dev\TeamcityPostgresData
+
+Finally, create a a user and database and point TeamCity to it.
+
 ## Install .NET SDKs for all supported .NET versions
 
 * .NET 4.0 (Windows 7 SDK): http://www.microsoft.com/en-us/download/details.aspx?id=8279
