@@ -1,5 +1,7 @@
 This page describes the steps used to set up the Npgsql build server.
 
+If you're upgrading the TeamCity version, see "Give agent service start/stop permissions" below.
+
 ## Install all supported versions of the Postgresql backend
 
 At the time of writing, this means 8.4, 9.0, 9.1, 9.2, 9.3. They are configured on ports 5484, 5490, 5491, 5492, 5493.
