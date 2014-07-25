@@ -1059,10 +1059,10 @@ When feeding straight to COPY IN operation, *you have to provide data using the 
 
 The simplest method is to provide a readable file handle to the CopyIn operation constructor. Upon start, the copy in operation will read whole contents of given stream and push them to the server. (Refer to COPY statement documentation for different input formats!)
 
-- See to it that you set SyncNotification=true in your database connection string. This is to catch any anomaly reports during import to prevent deadlock between client and server network buffers.
-- Create NpgsqCopyIn object with a stream providing the data to input into database
-- Call Start() to initiate copy operation. The operation is completed immediately.
-- If Start() throws an exception, call NpgsqlCopyIn.Cancel() to cancel an ongoing operation and clear connection back to Ready For Query state. *Otherwise your connection may stay in copy mode, unusable for anything else*.
+1. See to it that you set SyncNotification=true in your database connection string. This is to catch any anomaly reports during import to prevent deadlock between client and server network buffers.
+2.  Create NpgsqCopyIn object with a stream providing the data to input into database
+3. Call Start() to initiate copy operation. The operation is completed immediately.
+4. If Start() throws an exception, call NpgsqlCopyIn.Cancel() to cancel an ongoing operation and clear connection back to Ready For Query state. *Otherwise your connection may stay in copy mode, unusable for anything else*.
 
 ```c#
 using System;
@@ -1106,14 +1106,14 @@ public class CopyInExample
 
 If you wish to provide the data from inside your application, you can use a normal writable stream:
 
-# See to it that you set SyncNotification=true in your database connection string. This is to catch any anomaly reports during import to prevent deadlock between client and server network buffers.
-# Create NpgsqCopyIn object without specifying a stream
-# Call Start() to initiate copy operation
-# Write your data in correct format and encoding into NpgsqlCopyIn.CopyStream
-# *During the operation the connection can not be used for anything else.*
-# Call CopyStream.Close() or NpgsqlCopyIn.End() to complete writing
-# To cancel an ongoing operation and clear connection back to Ready For Query state call NpgsqlCopyIn.Cancel().
-# Upon failure call NpgsqlCopyIn.Cancel() to cancel an ongoing operation and clear connection back to Ready For Query state. *Otherwise your connection may stay in copy mode, unusable for anything else.*
+1. See to it that you set SyncNotification=true in your database connection string. This is to catch any anomaly reports during import to prevent deadlock between client and server network buffers.
+2. Create NpgsqCopyIn object without specifying a stream
+3. Call Start() to initiate copy operation
+4. Write your data in correct format and encoding into NpgsqlCopyIn.CopyStream
+5. *During the operation the connection can not be used for anything else.*
+6. Call CopyStream.Close() or NpgsqlCopyIn.End() to complete writing
+7. To cancel an ongoing operation and clear connection back to Ready For Query state call NpgsqlCopyIn.Cancel().
+8. Upon failure call NpgsqlCopyIn.Cancel() to cancel an ongoing operation and clear connection back to Ready For Query state. *Otherwise your connection may stay in copy mode, unusable for anything else.*
 
 ```c#
 using System;
