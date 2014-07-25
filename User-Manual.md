@@ -1563,6 +1563,7 @@ public class c
 Npgsql supports the following data types:
 
 Postgresql Type | NpgsqlDbType | System.DbType Enum | .Net System Type
+----------------|--------------|--------------------|-----------------
 int8            | Bigint       | Int64              | Int64
 bool            | Boolean      | Boolean            | Boolean
 Box, Circle, Line, LSeg, Path, Point, Polygon	Box, Circle, Line, LSeg, Path, Point, Polygon | Object | Object
