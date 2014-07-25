@@ -1177,11 +1177,11 @@ COPY OUT provides data *in server-side encoding*.
 
 The simplest method is to provide a writable stream to the CopyOut operation constructor. Upon start, the operation will then write everything coming down from server right into that sink. (Refer to COPY statement documentation for different output formats!)
 
-# Create NpgsqCopyOut object with a stream for writing the output received from database
-# Call Start() to initiate copy operation. All requested data is written to specified stream immediately.
-# An ongoing operation may be cancelled by calling CopyStream.Close() or NpgsqlCopyIn.End()
-# Upon failure your connection becomes *unusable unless you cancel the copy operation*.
-# If Start() throws an exception, cancel the ongoing operation. *Otherwise your connection may stay in copy mode, unusable for anything else.*
+1. Create NpgsqCopyOut object with a stream for writing the output received from database
+2. Call Start() to initiate copy operation. All requested data is written to specified stream immediately.
+3. An ongoing operation may be cancelled by calling CopyStream.Close() or NpgsqlCopyIn.End()
+4. Upon failure your connection becomes *unusable unless you cancel the copy operation*.
+5. If Start() throws an exception, cancel the ongoing operation. *Otherwise your connection may stay in copy mode, unusable for anything else.*
 
 ```c#
 using System;
@@ -1221,14 +1221,14 @@ public class CopyOutExample
 
 You can read COPY OUT data normally from a stream:
 
-# Create NpgsqCopyOut object without specifying a stream
-# Call Start() to initiate copy operation
-# Read data in server-side encoding from NpgsqlCopyOut.CopyStream or row by row from NpgsqlCopyOut.Read
-# *During the operation the connection may not be used for anything else.*
-# All data has been received when no more comes out (CopyStream.Read(...) returns zero; NpgsqlCopyOut.Read a null pointer)
-# The operation completes automatically upon end
-# An ongoing operation may be cancelled by calling CopyStream.Close() or NpgsqlCopyIn.End()
-Upon failure cancel the ongoing operation. *Otherwise your connection may stay in copy mode, unusable for anything else.*
+1. Create NpgsqCopyOut object without specifying a stream
+2. Call Start() to initiate copy operation
+3. Read data in server-side encoding from NpgsqlCopyOut.CopyStream or row by row from NpgsqlCopyOut.Read
+4. *During the operation the connection may not be used for anything else.*
+5. All data has been received when no more comes out (CopyStream.Read(...) returns zero; NpgsqlCopyOut.Read a null pointer)
+6. The operation completes automatically upon end
+7. An ongoing operation may be cancelled by calling CopyStream.Close() or NpgsqlCopyIn.End()
+8. Upon failure cancel the ongoing operation. *Otherwise your connection may stay in copy mode, unusable for anything else.*
 
 ```c#
 using System;
@@ -1341,7 +1341,7 @@ Npgsql allows you to modify the search path when connecting to a database. In or
 
 ### Working with Arrays
 
-In order to use Npgsql array support, you may specify your parameter dbtype as an OR'ed operation. Anything that implements IEnumerable<T> where T is a type already supported by npgsql will be treated the same as T[], anything that implements IEnumerable<U> where U implements IEnumerable<T> will be treated the same as T[,] (but cause an error if it's a "jagged" array, as postgres doesn't support them) and so on. For example, List<ICollection<short>> will be treated as a 2-dimensional array of 16bit-integers. For example, to use an array of Int32 you will use something like that:
+In order to use Npgsql array support, you may specify your parameter dbtype as an OR'ed operation. Anything that implements IEnumerable<T> where T is a type already supported by npgsql will be treated the same as T[], anything that implements IEnumerable<U>  where U implements IEnumerable<T> will be treated the same as T[,] (but cause an error if it's a "jagged" array, as postgres doesn't support them) and so on. For example, List<ICollection<short>> will be treated as a 2-dimensional array of 16bit-integers. For example, to use an array of Int32 you will use something like that:
 
 ```c#
 command.Parameters.Add(new NpgsqlParameter("arrayParam", NpgsqlDbType.Array | NpgsqlDbType.Int32));
@@ -1422,20 +1422,166 @@ System.Int32[]
 Sometimes it's necessary to trace Npgsql's behaviour to track errors. Npgsql can log messages to a specified file, to the console, or to both.
 
 There are three levels of logging: 
-None
-Normal
-Debug
+* None
+* Normal
+* Debug
+
 The following NpgsqlEventLog static properties may also be specified:
 
-Level - Can be one of the LogLevel enum values: None, Normal, Debug.
-LogName - Full path of the file where to log into.
-EchoMessages - Log to the console.
+* Level - Can be one of the LogLevel enum values: None, Normal, Debug.
+* LogName - Full path of the file where to log into.
+* EchoMessages - Log to the console.
+
 The example below shows you how to log data to the console and to a file using level "Debug":
+
+```c#
+using System.Data;
+using Npgsql;
+
+public static class NpgsqlUserManual
+{
+  public static void Main(String[] args)
+  {
+    // Enable logging.
+    NpgsqlEventLog.Level = LogLevel.Debug;
+    NpgsqlEventLog.LogName = "NpgsqlTests.LogFile";
+    NpgsqlEventLog.EchoMessages = true;
+	  
+    NpgsqlConnection conn = new NpgsqlConnection("Server=127.0.0.1;Port=5432;User Id=joe;Password=secret;Database=joedata;");
+    conn.Open();
+    conn.Close();
+  }
+}
+```
+
+Running this code gives the following output:
+
+```
+Set NpgsqlEventLog.EchoMessages = True
+Entering NpgsqlConnection.NpgsqlConnection()
+Entering NpgsqlConnection.ParseConnectionString()
+Connection string option: DATABASE = joedata
+Connection string option: SERVER = 127.0.0.1
+Connection string option: USER ID = joe
+Connection string option: PASSWORD = secret
+Entering NpgsqlConnection.Open()
+Connected to: 127.0.0.1:5432
+Entering NpgsqlConnection.WritestartupPacket()
+Entering NpgsqlStartupPacket.NpgsqlStartupPacket()
+Entering NpgsqlStartupPacket.WriteToStream()
+Entering PGUtil.WriteLimString()
+Entering PGUtil.WriteLimString()
+Entering PGUtil.WriteLimString()
+Entering PGUtil.WriteLimString()
+Entering PGUtil.WriteLimString()
+Entering NpgsqlConnection.HandleStartupPacketResponse()
+AuthenticationRequest message from Server
+Server requested cleartext password authentication.
+Entering NpgsqlPasswordPacket.NpgsqlPasswordPacket()
+Entering NpgsqlPasswordPacket.WriteToStream()
+Entering PGUtil.WriteString()
+Listening for next message
+AuthenticationRequest message from Server
+Listening for next message
+BackendKeyData message from Server
+Entering NpgsqlBackEndKeyData.ReadFromStream()
+Got ProcessID. Value: 3116
+Got SecretKey. Value: -132883070
+Listening for next message
+ReadyForQuery message from Server
+Listening for next message
+Connection completed
+Entering NpgsqlConnection.Close()
+```
+
+I used the "Debug" level to show that a lot of information can be obtained. Of course, the "Normal" level is less verbose. (This data was written to file NpgsqlTests.LogFile.)
 
 ### Npgsql design time support - VS.Net support
 
+Npgsql 0.6 and higher provide initial design time support. This means that you can drag and drop a NpgsqlConnection in the Forms Designer of Visual Studio .NET (just like with SqlConnections or OleDbConnections).
+In addition, a dialog is available for easily editing and validating the ConnectionString.
+
+To do so you must:
+
+1. Install Npgsql.dll into the GAC
+2. Add a new Registry-Key below 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework\AssemblyFolders' and set its default value to the path of your Npgsql.dll
+3. Open Visual Studio .NET
+4. Right-click the "Data" tab in the toolbox
+5. Click "Add/Remove Element"
+6. On the .Net tab, select NpgsqlConnection
+
+For VS.Net 2005 you have to "Add a registry key under HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework\v2.0.50727\AssemblyFoldersEx with whatever name you like ( I named mine PostgreSQL ) with a default value of the directory ( trailing backslash ) where the assembly resides. " Thanks Edward Diener for tip.
+
+As result you will have an icon named NpgsqlConnection in the "Data" tab of the toolbox.
+
 ### ConnectionPool considerations
+
+Npgsql will clear all connections from the pool whenever it finds any problems with a connection. This will allow easy recovery from any instability problems which might occur. Although this strategy may not have the best performance implications, it will ensure that the pool remains stay consistent when problems arise. Two methods to clear the pools are available through NpgsqlConnection: ClearPool and ClearAllPools. You can use them to clear the pool manually.
 
 ### Using Npgsql with ProviderFactory
 
+Npgsql can be used with Provider Factory pattern which allows you to write code which is independent of database you are using.
+
+In order to do that, you have to use the following configuration:
+
+```xml
+<?xml version="1.0" encoding="iso-8859-1" ?>
+
+<configuration>
+  <system.data>
+    <DbProviderFactories>
+      <add name="Npgsql Data Provider" invariant="Npgsql" support="FF" description=".Net Framework Data Provider for Postgresql Server" type="Npgsql.NpgsqlFactory, Npgsql, Version=2.0.1.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7" />
+    </DbProviderFactories>
+  </system.data>
+</configuration>
+```
+
+This configuration can be put inside the global machine.config file or in the application specific .config file.
+
+After that, you can write code like the following:
+
+```c#
+using System;
+using System.Data;
+using System.Data.Common;
+
+public class c
+{
+    public static void Main(String[] args)
+    {
+       DbProviderFactory factory = DbProviderFactories.GetFactory("Npgsql");       
+       DbConnection conn = factory.CreateConnection();
+       conn.ConnectionString = "Server=127.0.0.1;User id=npgsql_tests;password=npgsql_tests;";
+       conn.Open();
+       conn.Close();
+    }
+}
+```
+
 ### Supported data types
+
+Npgsql supports the following data types:
+
+Postgresql Type | NpgsqlDbType | System.DbType Enum | .Net System Type
+int8            | Bigint       | Int64              | Int64
+bool            | Boolean      | Boolean            | Boolean
+Box, Circle, Line, LSeg, Path, Point, Polygon	Box, Circle, Line, LSeg, Path, Point, Polygon | Object | Object
+bytea           | Bytea        | Binary             | Byte[]
+date            | Date         | Date               | DateTime, NpgsqlDate
+float8          | Double       | Double             | Double
+int4            | Integer      | Int32              | Int32
+money           | Money        | Decimal            | Decimal
+numeric         | Numeric      | Decimal            | Decimal
+float4          | Real         | Single             | Single
+int2            | Smallint     | Int16              | Int16
+text            | Text         | String             | String
+time            | Time         | Time               | DateTime, NpgsqlTime
+timetz          | Time         | Time               | DateTime, NpgsqlTimeTZ
+timestamp       | Timestamp    | DateTime           | DateTime, NpgsqlTimestamp
+timestamptz     | TimestampTZ  | DateTime           | DateTime, NpgsqlTimestampTZ
+interval        | Interval     | Object             | TimeSpan, NpgsqlInterval
+varchar         | Varchar      | String             | String
+inet            | Inet         | Object             | NpgsqlInet, IPAddress (there is an implicity cast operator to convert NpgsqlInet objects into IPAddress if you need to use IPAddress and have only NpgsqlInet)
+bit             | Bit          | Boolean            | Boolean, Int32 (If you use an Int32 value, odd values will be translated to bit 1 and even values to bit 0)
+uuid            | Uuid         | Guid               | Guid
+array           | Array        | Object             | Array In order to explicitly use array type, specify NpgsqlDbType as an 'OR'ed type: NpgsqlDbType.Array | NpgsqlDbType.Integer for an array of Int32 for example.
