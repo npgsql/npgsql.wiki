@@ -1,78 +1,15 @@
-
 ## VS2013Pro+NpgsqlDdexProvider+EF6 how to
 (by @kenjiuno)
 Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-46892619
 
 Prerequisites:
 - *Visual Studio 2013 Professional* or greater edition
-- *Microsoft Visual Studio 2013 Update 2* installed. http://www.microsoft.com/en-us/download/details.aspx?id=42666
+- *Microsoft Visual Studio 2013 at least Update 2* installed. http://www.microsoft.com/en-us/download/details.aspx?id=43721
 - *PostgreSQL server*. Tested on *PostgreSQL 9.3.4 (win-x64)*
 
-### Build your Npgsql
-1. Get Npgsql source code. Use git or https://github.com/npgsql/Npgsql/archive/master.zip (Tested with https://github.com/npgsql/Npgsql/archive/841f8b6f157f3209ce8aeb565c75d01de08cb30c.zip).
-2. Open [Npgsql2013.sln].
-3. Select [Release-net45] at [BUILD]→[Configuration Manager...]
-4. Build Solution.
-
-You will obtain 3 important files:
-- Npgsql\bin\Release-net45\Npgsql.dll
-- Npgsql.EntityFramework\bin\Release-net45\EntityFramework.dll
-- NpgsqlDdexProvider\bin\Release-net45\NpgsqlDdexProvider.vsix
-
 ### Install assemblies into GAC
-1. Open [Developer Command Prompt for VS2013] from start menu, [Visual Studio 2013]→[Visual Studio Tools]. Use **Run as Administrator**!
-2. Use gacutil to register [Npgsql.dll] from [Npgsql\bin\Release-net45] folder.
-3. Use gacutil to register [Mono.Security.dll] from [lib\Mono.Security\4.0] folder.
-
-How to check installed assembly: gacutil /l Npgsql
-```
-C:\Windows\system32>gacutil /l Npgsql
-Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.33440
-Copyright (c) Microsoft Corporation.  All rights reserved.
-
-The Global Assembly Cache contains the following assemblies:
-  Npgsql, Version=2.2.0.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL
-
-Number of items = 1
-```
-
-Also: gacutil /l Mono.Security
-```
-C:\Windows\system32>gacutil /l Mono.Security
-Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.33440
-Copyright (c) Microsoft Corporation.  All rights reserved.
-
-The Global Assembly Cache contains the following assemblies:
-  Mono.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL
-
-Number of items = 1
-```
-
-### Install NpgsqlDdexProvider.vsix
-1. Run [NpgsqlDdexProvider.vsix] from [NpgsqlDdexProvider\bin\Release-net45] folder.
-
-### Edit machine.config files
-1. Add the add-element into DbProviderFactories-element.
-
-```
-<system.data>
-  <DbProviderFactories>
-    ...
-    <add name="Npgsql Data Provider" 
-         invariant="Npgsql" 
-         description=".Net Data Provider for PostgreSQL" 
-         type="Npgsql.NpgsqlFactory, Npgsql, Version=2.2.0.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7" 
-         support="FF" />
-  </DbProviderFactories>
-</system.data>
-```
-
-machine.config will be found in following places:
-- C:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config
-- C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config
-
-Note: Don't forget to launch text editor with **Run as Administrator**.
-Note: Framework64 will be found only for 64-bit Windows.
+1. Grab the latest setup program (.exe-file) from https://github.com/npgsql/npgsql/releases and run it.
+2. Select all components to install.
 
 ### Prepare new project for testing
 1. Launch Visual Studio 2013.
@@ -80,30 +17,12 @@ Note: Framework64 will be found only for 64-bit Windows.
 3. [Console Application]
 4. Name is [testef] for example.
 
-### Install EntityFramework 6
+### Install EntityFramework 6, Npgsql and Npgsql.EntityFramework from NuGet
 1. Right click project [testef]
 2. [Managet NuGet Packages...]
 3. Type "EntityFramework" at [Search Online (Ctrl+E)]
 4. Install "EntityFramework". Version is 6.1.1 for now.
-
-### Add Npgsql.dll and Npgsql.EntityFramework.dll manually
-1. Right click project [testef]
-2. [Add]→[Existing Item...]
-3. Add 2 files you have built:
-
-- Npgsql\bin\Release-net45\Npgsql.dll
-- Npgsql.EntityFramework\bin\Release-net45\EntityFramework.dll
-
-Note: Select [All Files (*.*)] to show your DLL files.
-
-### Add references to Npgsql and Npgsql.EntityFramework
-1. Right click [References]
-2. [Add Reference...]
-3. Click [Browse...]
-4. Select 2 DLL in your project folder to add them:
-
-Npgsql.dll
-Npgsql.EntityFramework.dll
+5. Do the same for Npgsql and Npgsql.EntityFramework.
 
 ### Add EF6 provider into App.config
 1. Open [App.config]
@@ -122,6 +41,22 @@ Npgsql.EntityFramework.dll
   </entityFramework>
   ...
 </configuration>
+```
+
+If you want to be able to run your code on machines that have not installed Npgsql with the installer (or manually added Npgsql and Npgsql.EntityFramework to the GAC and added a Npgsql DbProviderFactory to machine.config) you also need the following:
+
+```
+<system.data>
+  <DbProviderFactories>
+    ...
+    <remove invariant="Npgsql"/>
+    <add name="Npgsql Data Provider" 
+         invariant="Npgsql" 
+         description=".Net Data Provider for PostgreSQL" 
+         type="Npgsql.NpgsqlFactory, Npgsql, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7" 
+         support="FF" />
+  </DbProviderFactories>
+</system.data>`
 ```
 
 ### Build once
