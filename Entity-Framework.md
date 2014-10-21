@@ -1,5 +1,7 @@
-
 ## Samples ##
+
+NOTE: if you want to use Visual Studio Visual Designer, see
+[[Visual Studio Design Time Support DDEX Provider|Visual-Studio-Design-Time-Support---DDEX-Provider]] instead.
 
 ## ef_db_first_sample instruction
 
