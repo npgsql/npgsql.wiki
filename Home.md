@@ -6,9 +6,9 @@ Here are some resources:
 * [[Our roadmap|Roadmap]]
 * If you want to contribute to Npgsql, please [[read this|Tests]] to understand the test suite. 
 * [[Some notes|Build-Server-Setup]] on the build server setup.
-* [[Entity Framework|Entity-Framework]]
+* [[Visual Studio Design Time Support - DDEX Provider for Entity Framework|Visual-Studio-Design-Time-Support---DDEX-Provider]]
+* [[Entity Framework EdmGen|Entity-Framework]]
 * [[How to setup and run Npgsql tests|Tests]]
-* [[Visual Studio Design Time Support - DDEX Provider|Visual-Studio-Design-Time-Support---DDEX-Provider]]
 
 Temporary/uninteresting:
 
