@@ -29,3 +29,14 @@ Further paragraphs come after blank lines.
 ## Tabs and Spaces
 
 Npgsql doesn't use Tabs for indentation. 4 spaces should be used instead.
+
+
+# Spaces usage
+
+## foreach statements
+Use a space after the `foreach` keyword:
+
+```
+foreach (var x ...)
+```
+
