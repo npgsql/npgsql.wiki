@@ -197,23 +197,29 @@ date:
 
 time:
 	A signed 64-bit integer representing microseconds from 00:00:00.000000. (Legacy uses 64-bit float). Negative values are not allowed.
+	Max value is 24:00:00.000000.
 	text: hh:mm:ss or hh:mm:ss.ffffff where the fraction part is between 1 and 6 digits (trailing zeros are not written)
 	binary: the 64-bit integer
 
 timetz:
 	A struct of
 	Time: A signed 64-bit integer representing microseconds from 00:00:00.000000. (Legacy uses 64-bit float). Negative values are not allowed.
+		Max value is 24:00:00.000000.
 	Zone: A signed 32-bit integer representing the zone (in seconds). Note that the sign is inverted. So GMT+1h is stored as -1h.
 	text: hh:mm:ss or hh:mm:ss.ffffff where the fraction part is between 1 and 6 digits (trailing zeros are not written)
 	binary: the 64-bit integer followed by the 32-bit integer
 
 timestamp:
 	A signed 64-bit integer representing microseconds from 2000-01-01 00:00:00.000000
+	Infinity is LONG_MAX and -Infinity is LONG_MIN
+	(Infinity would be 294277-01-09 04:00:54.775807)
+	Earliest possible timestamp is 4714-11-24 00:00:00 BC. Even earlier would be possible, but due to internal calculations those are forbidden.
 	text: dependent on date style
 	binary: the 64-bit integer
 
 timestamptz:
 	A signed 64-bit integer representing microseconds from 2000-01-01 00:00:00.000000 UTC. (Time zone is not stored).
+	Infinity is LONG_MAX and -Infinity is LONG_MIN
 	text: first converted to the time zone in the db settings, then printed according to the date style
 	binary: the 64-bit integer
 
