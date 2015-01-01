@@ -25,17 +25,17 @@ int2/int4/int8:
 	binary: binary version of the integer
 
 int2vector:
-	non-null, 0-indexed, 1-dim
+	non-null elements, 0-indexed, 1-dim
 	text: 1 2 3 4
 	binary: same as int2[]
 
 oidvector:
-	non-null, 0-indexed, 1-dim
+	non-null elements, 0-indexed, 1-dim
 	text: 1 2 3 4
 	binary: same as oid[]
 
 regproc:
-	internally just an OID
+	internally just an OID (UInt32)
 	text: -, name of procedure, or numeric if not found
 	binary: only the OID in binary
 
@@ -88,7 +88,7 @@ pg_node_tree:
 smgr:
 	storage manager
 	can only have the value "magnetic disk"
-	text: null or magnetic disk
+	text: magnetic disk
 	binary: not available
 
 point:
@@ -138,9 +138,9 @@ float4/float8:
 	binary: the float
 
 abstime:
-	A time stored as a 32-bit signed integer with seconds-precision
+	A unix timestamp stored as a 32-bit signed integer with seconds-precision (seconds since 1970-01-01 00:00:00), in UTC
 	Has three special values: Invalid (2^31-1), infinity (2^31-3), -infinity (-2^31)
-	text: as normal date/time
+	text: same format as timestamptz, or "invalid", "infinity", "-infinity"
 	binary: Int32
 	
 
@@ -260,7 +260,7 @@ refcursor:
 	uses the same routines as text
 
 record:
-	Describes a tuple. Is also the "base class" for composite types (it uses the same i/o functions).
+	Describes a tuple. Is also the "base class" for composite types (i.e. it uses the same i/o functions).
 	text:
 		( followed by a list of comma-separated text-encoded values followed by ).
 		Empty element means null.
@@ -311,10 +311,10 @@ tsquery:
 	A tree with operands and operators (&, |, !). Operands are strings, with optional weight (bitmask of ABCD) and prefix search (yes/no, written with *).
 	text: the tree written in infix notation. Example: ( 'abc':*B | 'def' ) & !'ghi'
 	binary: the tree written in prefix notation:
-		First the number of token (operand or operator).
+		First the number of tokens (a token is an operand or an operator).
 		For each token:
 			UInt8 type (1 = val, 2 = oper)
-			UInt8 weight + UInt8 prefix + null-terminated string, or UInt8 oper (1 = not, 2 = and, 3 = or)
+			UInt8 weight + UInt8 prefix (1/0) + null-terminated string, or UInt8 oper (1 = not, 2 = and, 3 = or)
 
 gtsvector:
 	GiST for tsvector. Probably internal type.
