@@ -74,6 +74,11 @@ json:
 	text: the json an text
 	binary: the json as text
 
+jsonb:
+	json internally stored in an efficient binary format
+	text: the json as text
+	binary: An Int32 (version number, currently 1), followed by data (currently just json as text)
+
 xml:
 	Xml. It is probably most efficient to use the text format, especially when receiving from client.
 	text: the xml as text (when sent from the server: encoding removed, when receiving: assuming database encoding)
