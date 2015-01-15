@@ -312,7 +312,7 @@ tsvector:
 			lexeme text in client encoding, null-terminated
 			UInt16 number of positions
 			for each position:
-				UInt16 WordEntryPos, where the most significant 2 bits is weight, and the 14 least significant bits is pos. Weights 3,2,1,0 represent A,B,C,D
+				UInt16 WordEntryPos, where the most significant 2 bits is weight, and the 14 least significant bits is pos (can't be 0). Weights 3,2,1,0 represent A,B,C,D
 
 tsquery:
 	A tree with operands and operators (&, |, !). Operands are strings, with optional weight (bitmask of ABCD) and prefix search (yes/no, written with *).
