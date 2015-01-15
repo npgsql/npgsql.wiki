@@ -302,7 +302,9 @@ txid_snapshot:
 
 tsvector:
 	Used for text searching. Example of tsvector: 'a':1,6,10 'on':5 'and':8 'ate':9A 'cat':3 'fat':2,11 'mat':7 'rat':12 'sat':4
-	The words are sorted when printed, and only written once. Positions are also sorted and only written once.
+	Max length for each lexeme string is 2046 bytes (excluding the trailing null-char)
+	The words are sorted when parsed, and only written once. Positions are also sorted and only written once.
+	For some reason, the unique check does not seem to be made for binary input, only text input...
 	text: As seen above. ' is escaped with '' and \ is escaped with \\.
 	binary:
 		UInt32 number of lexemes
