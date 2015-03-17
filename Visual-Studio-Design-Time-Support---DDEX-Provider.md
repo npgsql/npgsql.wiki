@@ -24,6 +24,12 @@ Prerequisites:
 4. Install "EntityFramework". Version is 6.1.1 for now.
 5. Do the same for Npgsql and Npgsql.EntityFramework.
 
+Notice: The versions of Npgsql and Npgsql.EntityFramework must be the same. If, for some reason, you need to install a version which isn't the latest one from NuGet, you need to use the following command in the NuGet Package Manager Console:
+
+`Install-Package Npgsql.EntityFramework -Version <version>` where `<version>` is the version you want to install. A list of versions available can be found in the NuGet Npgsql.EntityFramework page: https://www.nuget.org/packages/Npgsql.EntityFramework/
+
+This is for the Npgsql.EntityFramework package. The same procedure must be done for the Npgsql package. Again, this is only needed if you don't want to install the latest package version.
+
 ### Add EF6 provider into App.config
 1. Open [App.config]
 2. Add provider-element into providers-element.
