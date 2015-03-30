@@ -1,3 +1,21 @@
+
+## Guid Support ##
+
+Npgsql EF Migrations support uses `uuid_generate_v4()` function to generate guids. In order to have access to this function, you have to install the extension uuid-ossp through the following command:
+```
+create extension "uuid-ossp";
+```
+
+If you don't have this extension installed, when you run Npgsql migrations you will get the following error message:
+```
+ERROR:  function uuid_generate_v4() does not exist
+```
+
+
+If the database is being created by Npgsql Migrations, you will need to [run the `create extension` command in the `template1` database](http://stackoverflow.com/a/11584751). This way, when the new database is created, the extension will be installed already.
+
+
+
 ## Samples ##
 
 **NOTE**: if you want to use Visual Studio Visual Designer, see
