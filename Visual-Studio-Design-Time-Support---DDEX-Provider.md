@@ -4,7 +4,7 @@ Reference: https://github.com/npgsql/Npgsql/pull/213#issuecomment-46892619
 
 Prerequisites:
 - *Visual Studio 2013 Professional* or greater edition
-- *Microsoft Visual Studio 2013 at least Update 2* installed. http://www.microsoft.com/en-us/download/details.aspx?id=43721
+- *Microsoft Visual Studio 2013 Update 2* or later installed. Update4 is available: https://www.microsoft.com/en-us/download/details.aspx?id=44921
 - *PostgreSQL server*. Tested on *PostgreSQL 9.3.4 (win-x64)*
 
 ### Install assemblies into GAC
