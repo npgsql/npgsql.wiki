@@ -206,8 +206,8 @@ You'll need VS2013 Professional or greater.
 
 - Install: **Microsoft Visual Studio 2013 SDK**
    http://www.microsoft.com/en-us/download/details.aspx?id=40758
-- Install: **Visual Studio 2013 Update 2 RC** or later
-   http://www.microsoft.com/en-us/download/details.aspx?id=42307
+- Install: **Visual Studio 2013 Update 2** or later. Try Update 4:
+   https://www.microsoft.com/en-us/download/details.aspx?id=44921
 
 
 
