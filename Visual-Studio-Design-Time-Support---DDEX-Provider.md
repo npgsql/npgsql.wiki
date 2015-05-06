@@ -72,13 +72,13 @@ If you want to be able to run your code on machines that have not installed Npgs
 3. [ADO.NET Entity Data Model]
 4. Name is [Model1] for example.
 5. Click [Add]
-6. [EF Designer from database] at Choose Model Contents.
+6. [EF Designer from database] at Choose Model Contents.  
 ![ef1](https://cloud.githubusercontent.com/assets/5955540/3362619/bc30d222-fb0b-11e3-91d9-feddd811a164.png)
-7. [New Connection] at Choose Your Data Connection.
+7. [New Connection] at Choose Your Data Connection.  
 ![ef2](https://cloud.githubusercontent.com/assets/5955540/3362638/dcba3574-fb0b-11e3-855d-a946a5bd48b1.png)
-8. [PostgreSQL Database] at Change Data Source.
+8. [PostgreSQL Database] at Change Data Source.  
 ![ef3](https://cloud.githubusercontent.com/assets/5955540/3362786/74ff7b5e-fb0d-11e3-87cb-462a5f28d0e7.png)
-9. Fill properties in Connection Properties. It is easy to fill everything by setting [ConnectionString].
+9. Fill properties in Connection Properties. It is easy to fill everything by setting [ConnectionString].  
 ![ef4](https://cloud.githubusercontent.com/assets/5955540/3362805/b00f5cc8-fb0d-11e3-98d7-afd1f6ec11e0.png)
 
 My sample ConnectionString:
@@ -88,18 +88,18 @@ PORT=5432;TIMEOUT=15;POOLING=True;MINPOOLSIZE=1;MAXPOOLSIZE=20;COMMANDTIMEOUT=20
 
 Note: Don't forget to set **PreloadReader** to **true**.
 
-10. Select [Yes, include the sensitive data in the connection string.] in this case for easy setup.
+10. Select [Yes, include the sensitive data in the connection string.] in this case for easy setup.  
 ![ef5](https://cloud.githubusercontent.com/assets/5955540/3362833/f8a3514c-fb0d-11e3-8675-8147125ad10b.png)
 
-11. Select tables which you want, at Choose Your Database Objects and Settings.
+11. Select tables which you want, at Choose Your Database Objects and Settings.  
 ![ef6](https://cloud.githubusercontent.com/assets/5955540/3362842/07a02e2c-fb0e-11e3-9f91-a3a84377018d.png)
 
 Note: remember the text **npgsql_tests_efModel** at [Model Namespace].
 
-12. Click OK for Security Warning. T4 Templates generator warns you as it contains just runnable C# code.
+12. Click OK for Security Warning. T4 Templates generator warns you as it contains just runnable C# code.  
 ![ef7](https://cloud.githubusercontent.com/assets/5955540/3362849/28e8805c-fb0e-11e3-9015-e36514e5ccc8.png)
 
-13. You will get a generated model.
+13. You will get a generated model.  
 ![ef8](https://cloud.githubusercontent.com/assets/5955540/3362912/c2c4b1be-fb0e-11e3-911f-e7f12c39b162.png)
 
 ### Edit your program.cs
@@ -133,7 +133,7 @@ namespace testef
 }
 ```
 
-Sample output:
+Sample output:  
 ![ef10](https://cloud.githubusercontent.com/assets/5955540/3362980/57d6c77e-fb0f-11e3-9136-481d547f40d6.png)
 
 
@@ -217,7 +217,7 @@ Reference: https://github.com/npgsql/Npgsql/pull/67#issuecomment-40281835
 
 Here are tips to check.
 
-- Check your connection dialog:
+- Check your connection dialog:  
 ![addconn](https://cloud.githubusercontent.com/assets/5955540/2687365/0129b2fe-c24f-11e3-8d9e-6e193ca77d92.png)
 
 - Make sure to edit both x86 and x64's machine.config.
