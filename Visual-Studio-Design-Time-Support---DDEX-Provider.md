@@ -209,6 +209,13 @@ You'll need VS2013 Professional or greater.
 - Install: **Visual Studio 2013 Update 2** or later. Try Update 4:
    https://www.microsoft.com/en-us/download/details.aspx?id=44921
 
+## VS2015RC users
+
+You'll need [VS2015Pro RC](https://www.microsoft.com/en-us/download/details.aspx?id=46876), [VS2015 RC Downloads](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs.aspx) or such.
+
+- Install: **Microsoft Visual Studio 2015 RC SDK**
+   https://www.microsoft.com/en-us/download/details.aspx?id=46850
+
 
 
 ## How to check if Npgsql DDEX was correctly loaded.
